@@ -99,7 +99,8 @@ def parse_lines(content_text: str, num_weeks: int, name: str) -> List[str]:
     """
     if not content_text.strip():
         return [''] * num_weeks
-    content_lines: List[str] = [re.sub(r'^\d+\.\s*', '', line.strip())
+    # Keep section numbers and decimals such as "3.2" and "2.5%".
+    content_lines: List[str] = [re.sub(r'^\d+\.(?!\d)\s*', '', line.strip())
                                 for line in content_text.splitlines() if line.strip()]
     if len(content_lines) != num_weeks:
         raise ValueError(

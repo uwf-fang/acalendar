@@ -23,6 +23,18 @@ def test_unnumbered_lines_and_empty_events():
     assert len(list(csv.reader(io.StringIO(term.csv)))) == 3
 
 
+def test_numeric_prefixes_survive_in_titles_and_events():
+    term = CourseTerm('2026-11-02', '2026-11-20',
+                      '3.2 Search trees\n02. 4.1 Graphs\n03.Review',
+                      '2.5% quiz\n2026.11.13 Project due\n03.')
+    assert term.module_titles == ['3.2 Search trees', '4.1 Graphs', 'Review']
+    assert term.module_events == ['2.5% quiz', '2026.11.13 Project due', '']
+    rows = list(csv.reader(io.StringIO(term.csv)))
+    assert rows[1][2:] == ['3.2 Search trees', '2.5% quiz']
+    assert '3.2 Search trees' in term.html and '2.5% quiz' in term.html
+    assert '3.2 Search trees' in term.tex and r'2.5\% quiz' in term.tex
+
+
 def test_output_formats_preserve_plain_text():
     title = 'Discuss "quotes", <tags> & 50% of module_1'
     term = CourseTerm('2026-11-09', '2026-11-13', title, ' \n')

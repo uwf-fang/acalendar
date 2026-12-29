@@ -78,8 +78,10 @@ within the term. Two breaks cannot occupy the same week. Native TOML dates are
 also accepted for the date fields.
 
 `module_titles` and `module_events`, when supplied, contain one nonblank line per
-instructional week. An optional leading number and period are removed when the
-calendar is generated. Plain, unnumbered lines are also accepted:
+instructional week. An optional list marker such as `01.` is removed. A period
+between digits stays in the text, so `3.2 Search trees` and `2.5% quiz` keep their
+numbers. To number a line that starts with a digit, use a space after the
+marker, as in `01. 3.2 Search trees`. Plain, unnumbered lines are also accepted.
 
 ```toml
 first_day = "2025-08-25"
@@ -105,7 +107,7 @@ quoting for CSV and escaping for HTML and LaTeX. LaTeX output uses `booktabs`
 commands and is intended to be placed inside a table environment.
 
 The historical `calendars/cop3014_25s.toml` outline has no term dates. Add
-`first_day` and `last_day` before using that file. The other 15 bundled
+`first_day` and `last_day` before using that file. The other bundled
 configurations are exercised by the test suite.
 
 ## Development
